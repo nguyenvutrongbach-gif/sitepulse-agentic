@@ -1,0 +1,88 @@
+{
+  "brand": "SitePulse Open Agentic Auditor",
+  "networks": [
+    {
+      "name": "sitepulse_auditor",
+      "front_man": "sitepulse_advisor",
+      "hocon": "./sitepulse_auditor.network.json",
+      "description": "Audit HTML for Technical SEO, Core Web Vitals, Accessibility, OWASP Security and AI Search (GEO), test 20 AI crawlers, clean B2B leads, and commit executive audit dossiers.",
+      "tags": [
+        "agentified-website",
+        "geo-audit",
+        "seo",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "Audit the current workbench draft and explain the biggest blockers hurting AI search visibility.",
+        "Load the ai_ready preset into the workbench and compare its score against the broken_saas preset.",
+        "Check which of the 20 AI crawlers are blocked if robots.txt disallows GPTBot and PerplexityBot.",
+        "How much does it cost to audit 50,000 pages with website-health-audit versus incumbents?",
+        "Commit an executive audit dossier for Acme Dental under the done-for-you tier.",
+        "Can you log into my WordPress server and edit my live .htaccess file directly?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local multi-agent network with public read-only audit bridge shared for the Open Agentic Web."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "sitepulse_auditor",
+    "front_man": "sitepulse_advisor",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f5c73"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "sitepulse_auditor",
+        "front_man": "sitepulse_advisor",
+        "aliases": [
+          "sitepulse_auditor",
+          "sitepulse_advisor"
+        ],
+        "url": "sitepulse_auditor"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_workspace_state",
+      "get_audit_standards",
+      "audit_html_snapshot",
+      "check_ai_crawlers",
+      "clean_lead_list",
+      "estimate_cloud_cost",
+      "load_audit_draft",
+      "commit_audit_dossier",
+      "archive_dossier"
+    ]
+  }
+}

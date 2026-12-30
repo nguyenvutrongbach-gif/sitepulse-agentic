@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "sitepulse_auditor",
+      "front_man": "sitepulse_advisor",
+      "aliases": [
+        "sitepulse_auditor",
+        "sitepulse_advisor"
+      ],
+      "url": "sitepulse_auditor"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

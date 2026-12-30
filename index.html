@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SitePulse — Open Agentic Website for SEO, Security &amp; GEO</title>
+  <meta name="description" content="Browser-native Open Agentic Website that audits HTML for Technical SEO, Core Web Vitals, OWASP Security and AI Search (GEO), tests 20 AI crawlers, and shares a public bridge." />
+  <link rel="canonical" href="https://sitepulse-agentic.pages.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SitePulse — Open Agentic Website for SEO, Security &amp; AI Search (GEO)" />
+  <meta property="og:description" content="Audit HTML, test 20 AI crawlers in robots.txt, clean B2B leads, and collaborate with grounded multi-agent assistants natively in the browser." />
+  <meta property="og:url" content="https://sitepulse-agentic.pages.dev/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="SitePulse — Open Agentic Website for SEO &amp; GEO Audits" />
+  <meta name="twitter:description" content="Open Agentic Web MVP-compliant auditor with shared public action bridge and grounded multi-agent workbench." />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SitePulse Open Agentic Auditor",
+    "url": "https://sitepulse-agentic.pages.dev/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser",
+    "description": "Open Agentic Website for deterministic HTML SEO, Core Web Vitals, OWASP Security, 20-AI-Crawler policy auditing, and B2B lead data hygiene."
+  }
+  </script>
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">SP</span>
+        <span>SitePulse</span>
+        <span class="pill-spec">Open Agentic Web MVP</span>
+      </a>
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="#workbench">Workbench</a>
+        <a href="#assistant">Agent Assistant</a>
+        <a href="./standards.html">Rubric &amp; 5 Iron Locks</a>
+        <a href="./agent-manifest.json">agent-manifest.json</a>
+        <a class="cta-nav" href="https://apify.com/b123bg/website-health-audit" target="_blank" rel="noopener">Full-Site Cloud Crawler ↗</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <h1 id="hero-title">Audit Any Website for AI Search (GEO), Technical SEO &amp; Open Agentic Web Readiness</h1>
+          <p>Run deterministic 5-dimension HTML diagnostics, simulate 20 AI crawlers against <code>robots.txt</code>, clean B2B lead exports, and collaborate with a grounded 2-agent browser network using your own LLM key — plus share public read-only audit tools across the Open Agentic Web via our action bridge.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-preset="broken_saas">Load Unoptimized Demo (Score 50s)</button>
+            <button type="button" class="btn btn-ghost" data-preset="ai_ready">Load AI-Ready Demo (100/100)</button>
+            <a class="btn btn-ghost" href="#assistant">Open Multi-Agent Chat ↓</a>
+          </div>
+        </div>
+        <div class="score-card" aria-live="polite">
+          <div class="score-head">
+            <span class="score-big" id="scoreOverall">—</span>
+            <span class="score-grade" id="scoreGrade">Grade —</span>
+          </div>
+          <div class="score-cats" id="scoreCats"></div>
+          <p class="note-bar">Live workbench state shared directly with <code>sitepulse_advisor</code> &amp; <code>sitepulse_publisher</code>.</p>
+        </div>
+      </section>
+
+      <section id="workbench" class="workbench" aria-label="Interactive Audit Workbench">
+        <div class="wb-tabs" role="tablist">
+          <button type="button" class="wb-tab active" role="tab" aria-selected="true" data-panel="panel-html">1. HTML SEO, CWV &amp; GEO Audit</button>
+          <button type="button" class="wb-tab" role="tab" aria-selected="false" data-panel="panel-bots">2. 20 AI Crawlers (robots.txt)</button>
+          <button type="button" class="wb-tab" role="tab" aria-selected="false" data-panel="panel-leads">3. B2B Lead Hygiene Cleaner</button>
+          <button type="button" class="wb-tab" role="tab" aria-selected="false" data-panel="panel-dossiers">4. Committed Audit Dossiers</button>
+        </div>
+
+        <!-- Panel 1: HTML Audit -->
+        <div id="panel-html" class="wb-panel active">
+          <div class="two-col">
+            <div>
+              <label class="field-lbl" for="inSiteName">Site / Project Name</label>
+              <input id="inSiteName" type="text" />
+              <label class="field-lbl" for="inSiteUrl">Canonical Website URL</label>
+              <input id="inSiteUrl" type="text" />
+              <div class="chk-row">
+                <label><input id="chkLlms" type="checkbox" /> Publishes /llms.txt</label>
+                <label><input id="chkManifest" type="checkbox" /> Publishes /agent-manifest.json</label>
+                <label><input id="chkHsts" type="checkbox" /> HSTS Header</label>
+                <label><input id="chkCsp" type="checkbox" /> CSP Header</label>
+              </div>
+              <label class="field-lbl" for="inHtml">HTML Source Snapshot</label>
+              <textarea id="inHtml"></textarea>
+              <div style="margin-top:10px;">
+                <button id="btnRunAudit" type="button" class="btn btn-primary">Run Deterministic Audit</button>
+              </div>
+            </div>
+            <div>
+              <label class="field-lbl">Prioritized Findings</label>
+              <ul id="issuesList" class="issues-list"></ul>
+              <label class="field-lbl">Generated Starter <code>/llms.txt</code></label>
+              <pre id="outLlms" class="code-out"></pre>
+              <label class="field-lbl">Generated Starter <code>_headers</code> (OWASP + Open Agentic CORS)</label>
+              <pre id="outHeaders" class="code-out"></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: 20 AI Crawlers -->
+        <div id="panel-bots" class="wb-panel">
+          <div class="two-col">
+            <div>
+              <label class="field-lbl" for="inRobots">Paste <code>robots.txt</code> Rules</label>
+              <textarea id="inRobots"></textarea>
+              <p class="note-bar">Click <strong>Run Deterministic Audit</strong> in Tab 1 or ask the assistant below to evaluate any custom <code>robots.txt</code>.</p>
+            </div>
+            <div>
+              <p id="botsSummary" class="note-bar" style="font-weight:700;color:var(--ink);"></p>
+              <div class="tbl-wrap" style="max-height:320px;overflow:auto;">
+                <table class="data-tbl">
+                  <thead>
+                    <tr><th>Crawler</th><th>Owner</th><th>Type</th><th>Status</th><th>Rule</th></tr>
+                  </thead>
+                  <tbody id="botsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: B2B Lead Hygiene -->
+        <div id="panel-leads" class="wb-panel">
+          <div class="two-col">
+            <div>
+              <label class="field-lbl" for="inLeadsJson">Input B2B Leads (JSON Array)</label>
+              <textarea id="inLeadsJson">[
+  {"company": "Acme Robotics LLC", "website": "https://www.acme.io/?utm_source=gmaps", "phone": "(415) 555-0142", "city": "San Francisco"},
+  {"company": "Acme Robotics", "website": "https://acme.io/about", "email": "ceo@acme.io"},
+  {"company": "Throwaway Shop", "website": "https://shop-demo.myshopify.com", "email": "test@mailinator.com", "phone": "512-555-0188"},
+  {"company": "Nordic Studio", "website": "https://nordicstudio.pages.dev", "email": "info@nordicstudio.pages.dev"}
+]</textarea>
+              <div style="margin-top:10px;">
+                <button id="btnCleanLeads" type="button" class="btn btn-primary">Clean, Deduplicate &amp; Classify Emails</button>
+              </div>
+            </div>
+            <div>
+              <p id="leadCleanSummary" class="note-bar" style="font-weight:700;color:var(--ink);">Run the cleaner or ask the assistant to normalize leads.</p>
+              <pre id="leadCleanOut" class="code-out" style="max-height:260px;"></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4: Committed Dossiers -->
+        <div id="panel-dossiers" class="wb-panel">
+          <div class="two-col" style="margin-bottom:16px;">
+            <div>
+              <label class="field-lbl" for="inClientName">Client / Organization Name</label>
+              <input id="inClientName" type="text" placeholder="e.g. Acme Dental Clinic" />
+              <label class="field-lbl" for="inTier">Recommended Remediation Package</label>
+              <select id="inTier">
+                <option value="diagnostic">Tier 1: Full Diagnostic Blueprint ($199)</option>
+                <option value="done-for-you" selected>Tier 2: Done-For-You 95-100/100 Sprint ($499)</option>
+                <option value="monthly-guard">Tier 3: Monthly AI &amp; SEO Guard ($249/mo)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-lbl" for="inNotes">Executive Notes (Optional)</label>
+              <input id="inNotes" type="text" placeholder="e.g. Fix missing /llms.txt and blocked PerplexityBot" />
+              <div style="margin-top:14px;">
+                <button id="btnCommitDossier" type="button" class="btn btn-primary">Commit Current Audit to Ledger</button>
+              </div>
+              <p id="dossierStatus" class="note-bar" role="status"></p>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table class="data-tbl">
+              <thead>
+                <tr><th>ID</th><th>Client</th><th>URL</th><th>Score</th><th>Tier</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody id="dossiersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Embedded Open Agentic Web Browser Runtime -->
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask SitePulse Multi-Agent Assistant</h2>
+        <p>Chat with two grounded browser agents (<code>sitepulse_advisor</code> + <code>sitepulse_publisher</code>) to audit HTML, test 20 AI crawlers, clean leads, estimate cloud API savings, or commit stamped dossiers.</p>
+        <p class="assistant-note">Your messages and the workbench data read by tools go directly from your browser to the LLM provider you select in settings below. You confirm every irreversible action (committing or archiving a dossier) before it executes.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the workbench directly above.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>SitePulse Open Agentic Auditor · Built on the Worldwide Agentic Web MVP Specification (CORS-enabled public read bridge)</span>
+      <span><a href="./standards.html">Audit Rubric &amp; 5 Iron Locks</a> · <a href="https://dataforge-tools.pages.dev/" target="_blank" rel="noopener">DataForge Cloud Suite</a> · <a href="https://apify.com/b123bg" target="_blank" rel="noopener">Apify Store</a></span>
+    </footer>
+  </div>
+</body>
+</html>
