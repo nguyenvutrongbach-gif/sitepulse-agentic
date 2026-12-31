@@ -1,0 +1,22 @@
+# SitePulse — Open Agentic Website for SEO, OWASP Security & AI Search (GEO)
+
+> Browser-native Open Agentic Website built on the Worldwide Agentic Web MVP Specification. Runs deterministic 5-dimension HTML audits, 20-AI-crawler robots.txt checks, B2B lead hygiene cleaning, and shares 5 public read-only tools across the Open Agentic Web via a CORS-enabled action bridge.
+
+## Primary URLs
+- Workbench & Multi-Agent Assistant: https://sitepulse-agentic.pages.dev/
+- Open-Source Community OAW Toolkit (Generator & Pre-Flight Validator): https://sitepulse-agentic.pages.dev/toolkit
+- 5-Dimension Audit Rubric, 20 AI Crawlers & 5 Iron Locks: https://sitepulse-agentic.pages.dev/standards
+- Open Agentic Manifest: https://sitepulse-agentic.pages.dev/agent-manifest.json
+- Public Cross-Site Action Bridge: https://sitepulse-agentic.pages.dev/bridge/action-bridge.html
+- MIT Source Code & Zero-Dependency CLI: https://github.com/nguyenvutrongbach-gif/sitepulse-agentic
+
+## Shared Public Read-Only Bridge Tools (`callerOrigins: ["*"]`)
+1. `get_workspace_state` — Inspect active audit workbench snapshot and scores.
+2. `get_audit_standards` — Read 5-pillar scoring weights, 20 AI crawlers, and 5 Iron Locks.
+3. `audit_html_snapshot` — Deterministic HTML SEO, Core Web Vitals, Accessibility, OWASP & GEO audit.
+4. `check_ai_crawlers` — Evaluate 20 AI search & training crawlers against any `robots.txt`.
+5. `estimate_cloud_cost` — Compare DataForge Pay-Per-Event cloud crawl pricing vs incumbents.
+
+## Related Cloud APIs & Services
+- Turnkey AI Search (GEO) & Technical SEO Audit Service: https://dataforge-tools.pages.dev/audit-service
+- DataForge Apify Cloud Suite (5 Actors + 50 Public Tasks): https://apify.com/b123bg
