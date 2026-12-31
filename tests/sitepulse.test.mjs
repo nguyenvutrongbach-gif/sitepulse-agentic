@@ -1,9 +1,14 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, it } from "node:test";
 import { App } from "../js/app.js";
 import { registerActions as registerSiteActions } from "../site-actions.js";
 import { registerActions as registerBridgeActions } from "../bridge/bridge-actions.js";
 import { AssistantMount } from "../site.js";
+import { buildScaffoldFiles, checkSiteDir, initSite } from "../tools/oaw-quickstart.mjs";
 
 function collectActions(registerFn) {
   const map = new Map();
@@ -108,5 +113,25 @@ describe("SitePulse Open Agentic Website actions & governance", () => {
     const archived = actions.get("archive_dossier").execute({ dossierId: committed.dossier.id });
     assert.equal(archived.ok, true);
     assert.equal(archived.dossier.status, "archived");
+  });
+
+  it("passes 12/12 community OAW CLI pre-flight check on SitePulse and scaffolds valid bundles", () => {
+    const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+    const report = checkSiteDir(repoRoot);
+    assert.equal(report.ok, true, JSON.stringify(report.checks.filter((c) => !c.pass)));
+    assert.equal(report.passed, 12);
+
+    const files = buildScaffoldFiles({ siteName: "Demo", siteUrl: "https://demo.pages.dev", network: "demo_net" });
+    assert.ok(files["agent-manifest.json"].includes("demo_net"));
+    assert.ok(files["_headers"].includes("frame-ancestors *"));
+
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "oaw-scaffold-"));
+    try {
+      const res = initSite(tmpDir, { siteName: "Demo", siteUrl: "https://demo.pages.dev", network: "demo_net" });
+      assert.equal(res.written.length, 5);
+      assert.equal(fs.existsSync(path.join(tmpDir, ".well-known", "nsdeploy-agent.json")), true);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 });

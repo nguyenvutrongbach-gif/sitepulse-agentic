@@ -10,7 +10,18 @@ SitePulse is a static, browser-native **Open Agentic Website** built on the [Wor
 
 - **Grounded 2-Agent Architecture:** `sitepulse_advisor` handles read-only diagnostics, 20-AI-crawler `robots.txt` simulations, B2B lead hygiene cleaning, cloud cost calculations, and reversible workbench updates; `sitepulse_publisher` isolates irreversible dossier commits and archives behind custom confirmation dialogs and version checks.
 - **Shared Public Building Block for the Open Agentic Web:** Five stateless read tools (`get_workspace_state`, `get_audit_standards`, `audit_html_snapshot`, `check_ai_crawlers`, `estimate_cloud_cost`) are shared via `/bridge/action-bridge.html` (`callerOrigins: ["*"]`) so any other agentic website can run HTML/GEO/robots.txt checks in-browser.
+- **Open-Source Community OAW Toolkit (MIT, Zero Dependencies):** Includes both an interactive browser tool ([`/toolkit.html`](https://sitepulse-agentic.pages.dev/toolkit.html)) and a zero-dependency Node.js CLI (`tools/oaw-quickstart.mjs`) so any developer can scaffold compliant `agent-manifest.json`, `.well-known/nsdeploy-agent.json`, `agent-mcp.json`, and bridge-safe OWASP `_headers` — and run a 12-point pre-flight conformance & zero-secret check before deploying.
 - **Zero Lock-In & Full Usability Without an API Key:** Every diagnostic tab works deterministically right in the browser with zero backend server, while Bring-Your-Own-Key (BYOK) LLM settings support Otari, OpenRouter, OpenAI, Gemini, Anthropic, and local Ollama.
+
+## Community CLI Quickstart
+
+```shell
+# Verify any static Open Agentic Website pre-flight (12 checks, zero deps)
+node tools/oaw-quickstart.mjs --check .
+
+# Scaffold a new Open Agentic Website descriptor bundle in seconds
+node tools/oaw-quickstart.mjs --init ./my-oaw-site --name "My App" --url "https://my-app.pages.dev" --network "my_assistant"
+```
 
 ## Privacy & Bring-Your-Own-Key Notice
 

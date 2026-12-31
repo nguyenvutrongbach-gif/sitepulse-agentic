@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SitePulse Community OAW Toolkit — Manifest Generator &amp; Pre-Flight Checker</title>
+  <meta name="description" content="Free MIT-licensed Open Agentic Web community toolkit: generate compliant agent-manifest.json, .well-known descriptors, and OWASP+CORS _headers, or validate your bundle pre-flight." />
+  <link rel="canonical" href="https://sitepulse-agentic.pages.dev/toolkit" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./js/toolkit.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">SP</span>
+        <span>SitePulse</span>
+        <span class="pill-spec">Community OAW Toolkit</span>
+      </a>
+      <nav class="topnav" aria-label="Toolkit navigation">
+        <a href="./">← Audit Workbench</a>
+        <a href="./standards.html">Rubric &amp; 5 Iron Locks</a>
+        <a href="./agent-manifest.json">agent-manifest.json</a>
+        <a class="cta-nav" href="https://github.com/nguyenvutrongbach-gif/sitepulse-agentic" target="_blank" rel="noopener">MIT Source &amp; CLI ↗</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="workbench">
+        <h1>Open-Source Community Toolkit for Open Agentic Websites</h1>
+        <p>Built as a reusable public building block for the Worldwide Agentic Web community (MIT licensed, zero dependencies). Generate compliant manifests and bridge-safe security headers in the browser, validate your bundle pre-flight, or run our CLI locally: <code>node tools/oaw-quickstart.mjs --check .</code></p>
+
+        <h2>1. Interactive Open Agentic Website Scaffold Generator</h2>
+        <div class="two-col">
+          <div>
+            <label class="field-lbl" for="tkSiteName">Brand / Site Name</label>
+            <input id="tkSiteName" type="text" value="Acme Open Agentic Portal" />
+
+            <label class="field-lbl" for="tkSiteUrl">Production HTTPS Origin</label>
+            <input id="tkSiteUrl" type="text" value="https://acme-agentic.pages.dev" />
+
+            <label class="field-lbl" for="tkNetwork">Agent Network Name</label>
+            <input id="tkNetwork" type="text" value="acme_concierge" />
+
+            <label class="field-lbl" for="tkFrontMan">Front-Man Agent Name</label>
+            <input id="tkFrontMan" type="text" value="acme_advisor" />
+
+            <label class="field-lbl" for="tkDesc">Short Network Description</label>
+            <input id="tkDesc" type="text" value="Browser-native assistant with grounded read tools and human-confirmed actions." />
+
+            <label class="field-lbl" for="tkTools">Agent Tools (comma-separated)</label>
+            <input id="tkTools" type="text" value="get_workspace_state, audit_html_snapshot, check_ai_crawlers" />
+
+            <div class="hero-actions" style="margin-top:14px;">
+              <button id="btnGenBundle" type="button" class="btn btn-primary">Regenerate 4 OAW Files</button>
+              <button id="btnLoadToValidator" type="button" class="btn btn-ghost">Test in Pre-Flight Validator ↓</button>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+              <label class="field-lbl" style="margin:0;"><code>agent-manifest.json</code></label>
+              <span>
+                <button id="btnCpManifest" type="button" class="btn btn-ghost" style="padding:4px 10px;font-size:12px;">Copy</button>
+                <button id="btnDlManifest" type="button" class="btn btn-ghost" style="padding:4px 10px;font-size:12px;">Download</button>
+              </span>
+            </div>
+            <pre id="outTkManifest" class="code-out" style="max-height:190px;"></pre>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+              <label class="field-lbl" style="margin:0;"><code>.well-known/nsdeploy-agent.json</code></label>
+              <span>
+                <button id="btnCpWellKnown" type="button" class="btn btn-ghost" style="padding:4px 10px;font-size:12px;">Copy</button>
+                <button id="btnDlWellKnown" type="button" class="btn btn-ghost" style="padding:4px 10px;font-size:12px;">Download</button>
+              </span>
+            </div>
+            <pre id="outTkWellKnown" class="code-out" style="max-height:120px;"></pre>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+              <label class="field-lbl" style="margin:0;"><code>_headers</code> (OWASP Security + Bridge Framing Safe)</label>
+              <span>
+                <button id="btnCpHeaders" type="button" class="btn btn-ghost" style="padding:4px 10px;font-size:12px;">Copy</button>
+                <button id="btnDlHeaders" type="button" class="btn btn-ghost" style="padding:4px 10px;font-size:12px;">Download</button>
+              </span>
+            </div>
+            <pre id="outTkHeaders" class="code-out" style="max-height:140px;"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="validator-section" class="workbench">
+        <h2>2. Instant Pre-Flight Manifest &amp; Security Headers Validator</h2>
+        <p>Paste any site's <code>agent-manifest.json</code> and <code>_headers</code> to catch common Stage 1 Conformance blockers (like global <code>X-Frame-Options: DENY</code> breaking <code>/bridge/</code> or accidental API key leaks) before deploying.</p>
+        <div class="two-col">
+          <div>
+            <label class="field-lbl" for="valManifestIn">Paste <code>agent-manifest.json</code></label>
+            <textarea id="valManifestIn" style="min-height:150px;"></textarea>
+            <label class="field-lbl" for="valHeadersIn">Paste <code>_headers</code></label>
+            <textarea id="valHeadersIn" style="min-height:110px;"></textarea>
+            <div style="margin-top:10px;">
+              <button id="btnRunPreFlight" type="button" class="btn btn-primary">Run 8-Point Pre-Flight Check</button>
+            </div>
+          </div>
+          <div>
+            <p id="valSummary" class="note-bar" style="font-weight:700;"></p>
+            <ul id="valResults" class="issues-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="workbench">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h2 style="margin:0;">3. Embed SitePulse's Public Cross-Site Read Bridge (Zero API Key)</h2>
+          <button id="btnCpSnippet" type="button" class="btn btn-ghost" style="padding:6px 12px;font-size:13px;">Copy JS Snippet</button>
+        </div>
+        <p>Any Open Agentic Website can invoke SitePulse's 5 stateless read tools (<code>audit_html_snapshot</code>, <code>check_ai_crawlers</code>, <code>get_audit_standards</code>, <code>get_workspace_state</code>, <code>estimate_cloud_cost</code>) directly in the browser via <code>https://sitepulse-agentic.pages.dev/bridge/action-bridge.html</code>:</p>
+        <pre id="outTkBridgeSnippet" class="code-out"></pre>
+        <p class="note-bar"><strong>CLI Quickstart (Node 22+, zero npm installs):</strong> <code>node tools/oaw-quickstart.mjs --init ./my-oaw-site --name "My App" --url "https://my-app.pages.dev"</code> &amp;&amp; <code>node tools/oaw-quickstart.mjs --check ./my-oaw-site</code></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>SitePulse Community OAW Toolkit · MIT Open Source · Zero Backend Required</span>
+      <span><a href="./">Return to Audit Workbench</a> · <a href="./standards.html">Rubric &amp; 5 Iron Locks</a></span>
+    </footer>
+  </div>
+</body>
+</html>
